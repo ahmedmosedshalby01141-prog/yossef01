@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تقديم الطلابات</title>
+    <style>
+        @import url('https://googleapis.com');
+        
+        :root {
+            --navy: #020617; --gold: #bf953f; --bg: #f1f5f9;
+            --card: #ffffff; --text: #0f172a; --input: #f8fafc;
+        }
+
+        [data-theme="dark"] {
+            --bg: #000000; --card: #111827; --text: #f9fafb;
+            --navy: #000000; --input: #1f2937;
+        }
+
+        * { box-sizing: border-box; outline: none; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); margin: 0; text-align: center; overflow-x: hidden; }
+        
+        /* زر تبديل الوضع */
+        .theme-btn { position: fixed; top: 15px; left: 15px; z-index: 1000; background: var(--gold); border: none; width: 45px; height: 45px; border-radius: 50%; color: white; cursor: pointer; box-shadow: 0 0 20px rgba(191,149,63,0.4); font-size: 1.2rem; display: flex; align-items: center; justify-content: center; }
+
+        header { background: var(--navy); padding: 60px 20px 120px; border-bottom: 5px solid var(--gold); border-bottom-left-radius: 120px; border-bottom-right-radius: 120px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        header h1 { font-family: 'Amiri', serif; font-size: 3.5rem; color: var(--gold); margin: 0; text-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        header p { color: white; letter-spacing: 2px; font-weight: bold; margin-top: 10px; opacity: 0.9; }
+
+        .container { max-width: 480px; margin: -80px auto 0; padding: 0 20px; position: relative; z-index: 100; }
+        
+        /* 📢 واجهة الإعلانات الشاملة */
+        .ad-card { background: var(--card); border-radius: 50px; border: 2.5px solid var(--gold); margin-bottom: 25px; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.1); text-align: right; }
+        .ad-img { width: 100%; height: 220px; object-fit: cover; border-bottom: 2.5px solid var(--gold); }
+        .ad-body { padding: 25px; }
+        .ad-body h3 { margin: 0; color: var(--gold); font-size: 1.5rem; font-family: 'Amiri', serif; border-bottom: 1px solid rgba(191,149,63,0.2); padding-bottom: 10px; }
+        .ad-body p { margin: 15px 0 0; font-size: 1rem; line-height: 1.7; opacity: 0.9; }
+
+        .main-card { background: var(--card); border-radius: 70px; padding: 45px 30px; box-shadow: 0 40px 100px rgba(0,0,0,0.2); border: 1px solid rgba(191,149,63,0.1); }
+        
+        input { width: 100%; padding: 20px; border-radius: 30px; border: 2px solid #e5e7eb; background: var(--input); color: var(--text); text-align: center; font-size: 1.1rem; margin-bottom: 15px; font-weight: 700; }
+        
+        .btn-gold { background: linear-gradient(135deg, var(--gold), #8a6e2f); color: #fff; width: 100%; padding: 22px; border-radius: 50px; font-weight: 900; border: none; cursor: pointer; font-size: 1.2rem; box-shadow: 0 15px 30px rgba(191,149,63,0.4); }
+        .btn-outline { background: transparent; border: 2.5px solid var(--gold); color: var(--gold); margin-top: 15px; }
+
+        /* 💬 سجل المراسلات (الشات التراكمي) */
+        .chat-box { background: rgba(0,0,0,0.05); border-radius: 40px; padding: 20px; margin-top: 25px; max-height: 350px; overflow-y: auto; }
+        .msg-bubble { background: var(--navy); color: var(--gold); padding: 15px 20px; border-radius: 25px 25px 0 25px; margin-bottom: 12px; text-align: right; border-right: 5px solid var(--gold); font-size: 0.95rem; line-height: 1.6; position: relative; }
+        .msg-date { display: block; font-size: 0.65rem; color: #94a3b8; margin-top: 5px; text-align: left; }
+
+        .u-photo { width: 120px; height: 120px; border-radius: 40px; border: 4px solid var(--gold); object-fit: cover; margin-bottom: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .hidden { display: none !important; }
+        footer { padding: 50px; color: var(--gold); font-weight: 900; opacity: 0.7; font-size: 0.9rem; }
+    </style>
+</head>
+<body data-theme="light">
+
+    <button class="theme-btn" onclick="toggleTheme()">🌓</button>
+
+    <header>
+        <h1>مسابقة المسيري</h1>
+        <p>لحفظ القرآن الكريم وتجويده</p>
+        <p>ادارة عمر شاهين</p>
+    </header>
+
+    <div class="container">
+        <!-- منطقة الإعلانات الشاملة -->
+        <div id="adsArea"></div>
+
+        <div class="main-card">
+            <!-- الواجهة الرئيسية -->
+            <div id="vHome">
+                <button class="btn-gold" onclick="nav('Reg')">تقديم طلب جديد 📝</button>
+                <button class="btn-gold btn-outline" onclick="nav('Track')">استعلام برقم الطلب 🔍</button>
+                <button class="btn-gold btn-outline" style="border-color:#4b5563; color:#6b7280" onclick="nav('Login')">دخول المتسابقين 🛡️</button>
+            </div>
+
+            <!-- استمارة التقديم -->
+            <div id="vReg" class="hidden">
+                <input id="rn" placeholder="الاسم الرباعي">
+                <input id="rp" placeholder="رقم الهاتف">
+                <input id="rt" placeholder="المحفظ">
+                <input id="rd" placeholder="الدار / المسجد">
+                <input id="ra" placeholder="عدد الأجزاء">
+                <label style="color:var(--gold); font-weight:bold; font-size:0.8rem; display:block; margin-bottom:10px;">ارفع صورتك الشخصية</label>
+                <input type="file" id="ri" accept="image/*">
+                <button class="btn-gold" id="subBtn" onclick="hReg()">إرسال الطلب الآن 🚀</button>
+                <button class="btn-gold btn-outline" onclick="location.reload()">رجوع</button>
+            </div>
+
+            <!-- كارت النجاح ورقم الاستعلام -->
+            <div id="vSuccess" class="hidden">
+                <div style="background:rgba(16,185,129,0.1); padding:40px; border-radius:50px; border:3px dashed #10b981;">
+                    <h2 style="color:#059669">تم الإرسال بنجاح! ✅</h2>
+                    <p>رقم استعلامك (احتفظ به):</p>
+                    <h1 id="showId" style="letter-spacing:10px; font-size:3.5rem; color:var(--text)">000000</h1>
+                </div>
+                <button class="btn-gold" style="margin-top:25px" onclick="location.reload()">العودة للرئيسية</button>
+            </div>
+
+            <!-- واجهة الاستعلام -->
+            <div id="vTrack" class="hidden">
+                <input type="number" id="ti" placeholder="أدخل رقم الاستعلام">
+                <button class="btn-gold" onclick="hTrack()">بحث عن الحالة 🔍</button>
+                <div id="tRes" style="margin-top:20px"></div>
+                <button class="btn-gold btn-outline" onclick="location.reload()">رجوع</button>
+            </div>
+
+            <!-- واجهة الدخول -->
+            <div id="vLogin" class="hidden">
+                <input id="ui" placeholder="اسم المستخدم">
+                <input type="password" id="pi" placeholder="كلمة المرور">
+                <button class="btn-gold" onclick="hLogin()">دخول للملف 🛡️</button>
+                <button class="btn-gold btn-outline" onclick="location.reload()">رجوع</button>
+            </div>
+
+            <!-- بروفايل المتسابق وسجل الرسائل -->
+            <div id="vProfile" class="hidden">
+                <img src="" id="uPh" class="u-photo">
+                <h2 id="uNm"></h2>
+                <div style="margin-top:10px; font-weight:bold; color:var(--gold);">💬 سجل المراسلات الخاصة</div>
+                <div class="chat-box" id="uChat"></div>
+                <button class="btn-gold" style="background:#dc2626; margin-top:30px; border:none;" onclick="location.reload()">🔒 خروج آمن</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>حقوق البرمجة محفوظة للمهندس يوسف غريب © 2024</footer>
+
+<script>
+    // الربط الموحد مع الأدمن
+    const K = 'MISSIRI_ULTIMATE_V200';
+    let db = JSON.parse(localStorage.getItem(K)) || { s: [], ads: [], pass: '123456' };
+
+    function toggleTheme() {
+        const b = document.body;
+        const theme = b.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        b.setAttribute('data-theme', theme);
+    }
+
+    function nav(v) {
+        document.querySelectorAll('.main-card > div').forEach(d=>d.classList.add('hidden'));
+        document.getElementById('v'+v).classList.remove('hidden');
+        window.scrollTo(0,0);
+    }
+
+    // 🏆 ضغط الصور لضمان كفاءة الإرسال
+    async function compress(f) {
+        return new Promise(res => {
+            const r = new FileReader(); r.readAsDataURL(f);
+            r.onload = (e) => {
+                const i = new Image(); i.src = e.target.result;
+                i.onload = () => {
+                    const c = document.createElement('canvas'); const ctx = c.getContext('2d');
+                    const w = 400; const s = w / i.width; c.width = w; c.height = i.height * s;
+                    ctx.drawImage(i, 0, 0, c.width, c.height); res(c.toDataURL('image/jpeg', 0.6));
+                }
+            }
+        });
+    }
+
+    async function hReg() {
+        const n=document.getElementById('rn').value, p=document.getElementById('rp').value, i=document.getElementById('ri').files;
+        if(!n || !p) return alert('برجاء إدخال الاسم والهاتف');
+        
+        document.getElementById('subBtn').innerText = "جاري الحفظ الآمن...";
+        document.getElementById('subBtn').disabled = true;
+
+        let imgData = ""; if(i.length>0) imgData = await compress(i[0]);
+        const id = Math.floor(100000+Math.random()*900000);
+        
+        db.s.push({ 
+            id, name: n, ph: p, teacher: document.getElementById('rt').value, 
+            dar: document.getElementById('rd').value, parts: document.getElementById('ra').value, 
+            photo: imgData, st: 'P', 
+            chat: [{txt: "تم استلام طلبك بنجاح، سيتم مراجعته قريباً.", date: new Date().toLocaleString('ar-EG')}] 
+        });
+        
+        localStorage.setItem(K, JSON.stringify(db));
+        nav('Success');
+        document.getElementById('showId').innerText = id;
+    }
+
+    function hTrack() {
+        const s = db.s.find(x => String(x.id) === document.getElementById('ti').value);
+        if(s) {
+            let res = document.getElementById('tRes');
+            if(s.st==='A') res.innerHTML = `<div style="background:#ecfdf5; padding:20px; border-radius:25px; border:2px solid #059669; color:#065f46;">✅ مقبول! حسابك جاهز:<br>اليوزر: <b>${s.user}</b> | الباسورد: <b>${s.pass}</b></div>`;
+            else if(s.st==='R') res.innerHTML = `<div style="color:#dc2626; font-weight:bold;">❌ نعتذر، تم استبعاد الطلب.</div>`;
+            else res.innerHTML = `<div style="color:var(--gold); font-weight:bold;">⏳ الطلب تحت المراجعة الإدارية.</div>`;
+        } else alert('هذا الرقم غير مسجل');
+    }
+
+    function hLogin() {
+        const u=document.getElementById('ui').value, p=document.getElementById('pi').value;
+        const s=db.s.find(x => String(x.user)===u && String(x.pass)===p);
+        if(s) { 
+            nav('Profile');
+            document.getElementById('uPh').src = s.photo || 'https://flaticon.com';
+            document.getElementById('uNm').innerText = s.name; 
+            const chatBox = document.getElementById('uChat'); chatBox.innerHTML = "";
+            s.chat.forEach(m => chatBox.innerHTML += `<div class="msg-bubble">${m.txt}<span class="msg-date">${m.date}</span></div>`);
+        } else alert('بيانات الدخول غير صحيحة');
+    }
+
+    // عرض الإعلانات فور تحميل الصفحة
+    function renderAds() {
+        const area = document.getElementById('adsArea'); area.innerHTML = "";
+        db.ads.forEach(ad => {
+            area.innerHTML += `
+                <div class="ad-card">
+                    ${ad.img ? `<img src="${ad.img}" class="ad-img">` : ''}
+                    <div class="ad-body">
+                        <h3>${ad.title}</h3>
+                        <p>${ad.desc}</p>
+                    </div>
+                </div>`;
+        });
+    }
+    renderAds();
+</script>
+</body>
+</html>

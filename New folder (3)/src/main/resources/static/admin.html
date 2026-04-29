@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>الاداره</title> 
+    <style>
+        @import url('https://googleapis.com');
+        
+        /* 🎨 نظام الألوان المطور (ليلي/فاتح) */
+        :root {
+            /* الوضع الفاتح (Default) */
+            --bg: #f4f7fa;
+            --card: #ffffff;
+            --text: #0f172a;
+            --gold: #bf953f;
+            --navy: #0f172a;
+            --input-bg: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        [data-theme="dark"] {
+            /* الوضع الليلي */
+            --bg: #0a0f1e;
+            --card: #161e2d;
+            --text: #ffffff;
+            --navy: #000000;
+            --input-bg: #1e293b;
+            --border: #334155;
+        }
+
+        * { box-sizing: border-box; outline: none; transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        body { font-family: 'Cairo', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding-bottom: 100px; overflow-x: hidden; }
+
+        /* 👑 هيدر مصغر */
+        header { background: var(--navy); padding: 15px 20px; border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        header h1 { font-family: 'Amiri', serif; font-size: 1.3rem; margin: 0; color: var(--gold); }
+        .h-btn { background: rgba(255,255,255,0.05); border: 1.5px solid var(--gold); color: var(--gold); padding: 6px 14px; border-radius: 12px; font-size: 0.8rem; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 5px; }
+
+        .container { max-width: 500px; margin: 15px auto 0; padding: 0 12px; }
+
+        /* 📊 عدادات مصغرة */
+        .stats-row { display: flex; gap: 8px; margin-bottom: 20px; justify-content: center; }
+        .s-pill { background: var(--card); padding: 8px 15px; border-radius: 20px; display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .s-pill b { color: var(--gold); font-size: 1.1rem; }
+        .s-pill span { font-size: 0.65rem; font-weight: 700; opacity: 0.8; }
+
+        /* 🔍 البحث */
+        .search-bar { width: 100%; padding: 12px 20px; border-radius: 25px; border: 1.5px solid var(--gold); background: var(--card); color: var(--text); text-align: center; font-weight: bold; margin-bottom: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+
+        /* 👤 كارت الطالب (Luxury) */
+        .std-card { background: var(--card); border-radius: 40px; padding: 20px; margin-bottom: 25px; border: 1px solid var(--border); box-shadow: 0 15px 35px rgba(0,0,0,0.1); position: relative; }
+        .c-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .c-avatar { width: 70px; height: 70px; border-radius: 20px; border: 2.5px solid var(--gold); object-fit: cover; }
+        
+        .data-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: var(--input-bg); padding: 15px; border-radius: 30px; margin-bottom: 12px; border: 1px solid var(--border); }
+        .data-item label { display: block; font-size: 0.6rem; color: var(--gold); font-weight: 900; margin-bottom: 4px; text-align: center; }
+        .data-item input { width: 100%; border: none; background: none; text-align: center; font-weight: 800; font-size: 0.85rem; color: var(--text); border-bottom: 1.5px solid var(--border); }
+        
+        .p-capsule { background: var(--navy) !important; border: 1.5px solid var(--gold); border-radius: 18px; padding: 8px !important; }
+        .p-capsule input { color: #fff !important; font-size: 1.2rem !important; border: none !important; }
+
+        /* 🔐 المربع المنقط */
+        .acc-box { border: 2px dashed var(--gold); border-radius: 30px; padding: 15px; background: rgba(191,149,63,0.03); margin: 15px 0; text-align: center; }
+        .acc-box input { width: 44%; padding: 10px; border-radius: 12px; border: 1px solid var(--border); text-align: center; font-weight: 900; background: var(--card); color: var(--text); margin: 3px; }
+
+        /* 💬 شات المراسلة */
+        .chat-wrap { background: var(--input-bg); border-radius: 25px; padding: 15px; margin-top: 10px; border: 1px solid var(--border); }
+        .msg-list { max-height: 120px; overflow-y: auto; margin-bottom: 10px; }
+        .msg-row { background: var(--card); padding: 8px 12px; border-radius: 12px; margin-bottom: 6px; border-right: 3px solid var(--gold); display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; border: 1px solid var(--border); }
+        .del-msg { color: #ef4444; font-weight: 900; cursor: pointer; padding: 0 8px; }
+
+        /* 🔘 أزرار */
+        .btn-main { width: 100%; padding: 14px; border-radius: 20px; border: none; font-weight: 900; cursor: pointer; margin-top: 8px; font-size: 0.9rem; background: var(--gold); color: #fff; box-shadow: 0 5px 15px rgba(191,149,63,0.3); }
+        .btn-blue { background: #2563eb; }
+        .btn-danger { background: #450a0a; color: #fca5a5; border: 1px solid #7f1d1d; }
+
+        /* 📱 المنيو السفلي */
+        .nav-bar { position: fixed; bottom: 15px; left: 15px; right: 15px; background: rgba(255,255,255,0.9); backdrop-filter: blur(15px); display: flex; padding: 8px; border-radius: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.3); z-index: 2000; border: 1px solid #eee; }
+        .n-item { flex: 1; text-align: center; border: none; background: none; color: #64748b; font-weight: 900; font-size: 0.7rem; cursor: pointer; }
+        .n-item.active { background: var(--navy); color: #fff; border-radius: 30px; padding: 8px 0; }
+
+        .view { display: none; } .view.active { display: block; animation: fadeIn 0.3s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; } }
+        #auth { position: fixed; inset: 0; background: var(--navy); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+    </style>
+</head>
+<body data-theme="light">
+
+    <!-- 🔒 شاشة القفل -->
+    <div id="auth"><div style="background:white;padding:35px;border-radius:40px;text-align:center;color:#000;border-top:8px solid var(--gold);"><input type="password" id="passw" placeholder="الرمز السري" style="width:100%;padding:15px;border-radius:15px;border:1px solid #ddd;text-align:center;font-size:1.4rem;"><button class="btn-main" style="background:#000" onclick="unlock()">دخول 🛡️</button></div></div>
+
+    <header>
+        <button class="h-btn" onclick="location.reload()">خروج 🔒</button>
+        <h1> الإداره</h1>
+        <button class="h-btn" onclick="toggleMode()">🌓 <span id="modeText">ليلي</span></button>
+    </header>
+
+    <div class="container">
+        <input type="text" id="src" onkeyup="render()" class="search-bar" placeholder="🔍 ابحث بالاسم أو الرقم...">
+
+        <div class="stats-row">
+            <div class="s-pill"><b id="c1">0</b> <span>مقبول</span></div>
+            <div class="s-pill"><b id="c2">0</b> <span>انتظار</span></div>
+            <div class="s-pill"><b id="c3">0</b> <span>مرفوض</span></div>
+        </div>
+
+        <div id="v1" class="view active"><div id="reqL"></div></div>
+        <div id="v2" class="view"><h3>💎 المقبولين</h3><div id="accL"></div></div>
+        <div id="v3" class="view"><h3>🚫 المرفوضين</h3><div id="rejL"></div></div>
+        
+        <div id="v4" class="view">
+            <div class="std-card" style="border:2px solid var(--gold)">
+                <h3 style="text-align:center; color:var(--gold); font-family:'Amiri';">📢 مركز الإعلانات الملكي</h3>
+                <input id="at" placeholder="عنوان الإعلان" style="width:100%; padding:12px; border-radius:15px; border:1px solid var(--border); background:var(--input-bg); color:var(--text); margin-bottom:10px;">
+                <textarea id="ad" placeholder="تفاصيل الإعلان..." style="width:100%; height:80px; padding:12px; border-radius:15px; border:1px solid var(--border); background:var(--input-bg); color:var(--text); font-family:inherit;"></textarea>
+                <input type="file" id="ai" accept="image/*" style="margin-top:10px;">
+                <button class="btn-main" onclick="addAd()">نشر الآن 🚀</button>
+                <div id="adsL" style="margin-top:20px"></div>
+            </div>
+        </div>
+
+        <div id="v5" class="view">
+            <div class="std-card" style="text-align:center">
+                <h3>⚙️ إعدادات الأمان</h3>
+                <input id="np" placeholder="رمز دخول جديد" style="width:100%; padding:15px; border-radius:15px; text-align:center; background:var(--input-bg); color:var(--text); border:1px solid var(--border);">
+                <button class="btn-main" onclick="db.pass=document.getElementById('np').value;save();alert('تم التحديث')">تحديث الرمز</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="nav-bar">
+        <button class="n-item" onclick="sw(this,'v5')">ضبط</button>
+        <button class="n-item" onclick="sw(this,'v4')">إعلانات</button>
+        <button class="n-item" onclick="sw(this,'v3')">مرفوض</button>
+        <button class="n-item" onclick="sw(this,'v2')">مقبول</button>
+        <button class="n-item active" onclick="sw(this,'v1')">طلبات</button>
+    </nav>
+
+    <footer style="text-align:center; padding:30px; color:var(--gold); font-weight:900; opacity:0.5; font-size:0.75rem;">برمجت بواسطة: المهندس يوسف غريب قميح © 2024</footer>
+
+<script>
+    const K = 'MISSIRI_ULTIMATE_V200';
+    let db = JSON.parse(localStorage.getItem(K)) || { s: [], ads: [], pass: '123456' };
+
+    // 🌗 نظام تبديل الوضع (المصلح)
+    function toggleMode() {
+        const b = document.body;
+        const current = b.getAttribute('data-theme');
+        const target = current === 'dark' ? 'light' : 'dark';
+        b.setAttribute('data-theme', target);
+        localStorage.setItem('theme', target);
+        document.getElementById('modeText').innerText = target === 'dark' ? 'فاتح' : 'ليلي';
+    }
+    // تطبيق الثيم المحفوظ عند التحميل
+    const savedTheme = localStorage.getItem('theme') || 'light';
+    document.body.setAttribute('data-theme', savedTheme);
+
+    function save() { localStorage.setItem(K, JSON.stringify(db)); render(); }
+    function unlock() { if(document.getElementById('passw').value === db.pass){ document.getElementById('auth').remove(); render(); } else alert('خطأ'); }
+    function sw(b, n) { document.querySelectorAll('.view').forEach(v=>v.classList.remove('active')); document.getElementById(n).classList.add('active'); document.querySelectorAll('.n-item').forEach(i=>i.classList.remove('active')); b.classList.add('active'); window.scrollTo(0,0); }
+
+    function render() {
+        const q = document.getElementById('src').value.toLowerCase();
+        document.getElementById('c1').innerText = db.s.filter(x=>x.st==='A').length;
+        document.getElementById('c2').innerText = db.s.filter(x=>x.st==='P').length;
+        document.getElementById('c3').innerText = db.s.filter(x=>x.st==='R').length;
+
+        const rl=document.getElementById('reqL'), al=document.getElementById('accL'), rj=document.getElementById('rejL');
+        rl.innerHTML = al.innerHTML = rj.innerHTML = "";
+
+        db.s.filter(x => x.name.toLowerCase().includes(q) || String(x.id).includes(q)).forEach(s => {
+            let chatH = (s.chat || []).map((m, i) => `<div class="msg-row"><span>${m.txt}</span><b class="del-msg" onclick="delMsg(${s.id}, ${i})">✕</b></div>`).join('');
+
+            let card = `<div class="std-card">
+                <div class="c-top">
+                    <div style="text-align:right"><b>${s.name}</b><br><small style="color:var(--gold)">رقم: ${s.id}</small></div>
+                    <img src="${s.photo}" class="c-avatar" onerror="this.src='https://flaticon.com'">
+                </div>
+                <div class="data-grid">
+                    <div class="data-item"><label>الهاتف</label><input value="${s.ph}" onchange="upd(${s.id},'ph',this.value)"></div>
+                    <div class="data-item"><label>الاسم</label><input value="${s.name}" onchange="upd(${s.id},'name',this.value)"></div>
+                    <div class="data-item p-capsule"><label>الأجزاء</label><input value="${s.parts}" onchange="upd(${s.id},'parts',this.value)"></div>
+                    <div class="data-item"><label>الشيخ</label><input value="${s.teacher}" onchange="upd(${s.id},'teacher',this.value)"></div>
+                    <div class="data-item" style="grid-column: span 2; margin-top:8px;"><label>الدار</label><input value="${s.dar}" onchange="upd(${s.id},'dar',this.value)"></div>
+                </div>`;
+
+            if(s.st==='P') {
+                card += `<button class="btn-main" onclick="acc(${s.id})">قبول الطالب ✅</button><button class="btn-main btn-danger" style="margin-top:8px" onclick="st(${s.id},'R')">رفض الطلب ❌</button>`;
+            } else if(s.st==='A') {
+                card += `<div class="acc-box"><small style="color:var(--gold)">🔑 الحساب الرسمي</small><div style="margin-top:5px"><input id="u${s.id}" value="${s.user}"> <input id="p${s.id}" value="${s.pass}"></div><button class="btn-main" style="height:35px; font-size:0.7rem; background:var(--navy); border:1px solid var(--gold)" onclick="updA(${s.id})">تحديث ✅</button></div>
+                <div class="chat-wrap"><small style="color:var(--gold)">💬 المراسلة:</small><div class="msg-list">${chatH || 'لا توجد رسائل'}</div><input id="m${s.id}" placeholder="رسالة..." style="width:100%; background:var(--card); border:1px solid var(--border); padding:10px; border-radius:12px; color:var(--text);"><button class="btn-main btn-blue" onclick="msg(${s.id})">إرسال وأرشفة 🚀</button></div>
+                <button class="btn-main btn-danger" style="background:#fef2f2; color:#ef4444" onclick="st(${s.id},'R')">نقل للمرفوضين</button>`;
+            } else { card += `<button class="btn-main" onclick="st(${s.id},'P')">استعادة للمراجعة</button>`; }
+            
+            card += `<button class="btn-main btn-danger" onclick="del(${s.id})">حذف نهائي 🗑️</button></div>`;
+            if(s.st==='P') rl.innerHTML += card; else if(s.st==='A') al.innerHTML += card; else rj.innerHTML += card;
+        });
+
+        const adArea = document.getElementById('adsL'); adArea.innerHTML = "";
+        db.ads.forEach((ad, i) => { adArea.innerHTML += `<div class="msg-row" style="background:var(--card)"><span>📢 <b>${ad.title}</b></span><b onclick="db.ads.splice(${i},1);save()" style="color:#ef4444;cursor:pointer">✕</b></div>`; });
+    }
+
+    // 🗑️ حذف الرسائل (المصلح فورياً)
+    function delMsg(sid, mid) {
+        let s = db.s.find(x => x.id === sid);
+        if(s && s.chat) {
+            s.chat.splice(mid, 1);
+            save(); // هيحفظ ويحدث الـ Render أوتوماتيك
+        }
+    }
+
+    function msg(id) {
+        let t = document.getElementById('m'+id).value;
+        if(t) {
+            let s = db.s.find(x => x.id === id);
+            if(!s.chat) s.chat = [];
+            s.chat.unshift({txt: t, date: new Date().toLocaleString()});
+            save(); document.getElementById('m'+id).value="";
+        }
+    }
+
+    function del(id) { if(confirm('حذف؟')) { db.s=db.s.filter(x=>x.id!==id); save(); } }
+    function upd(id, f, v) { db.s.find(x=>x.id===id)[f]=v; localStorage.setItem(K, JSON.stringify(db)); }
+    function updA(id) { let s=db.s.find(x=>x.id===id); s.user=document.getElementById('u'+id).value; s.pass=document.getElementById('p'+id).value; save(); alert('تم'); }
+    function acc(id) { let s=db.s.find(x=>x.id===id); s.st='A'; s.user=Math.floor(1000+Math.random()*9000); s.pass=Math.floor(1000+Math.random()*9000); s.chat=[]; save(); }
+    function st(id, s) { db.s.find(x=>x.id===id).st=s; save(); }
+
+    async function addAd() {
+        const t=document.getElementById('at').value, d=document.getElementById('ad').value, i=document.getElementById('ai').files;
+        if(!t) return alert('اكتب عنوان');
+        const saveAd = (img)=>{ db.ads.unshift({title:t, desc:d, img}); save(); alert('نُشر! 🚀'); };
+        if(i.length > 0) {
+            const r = new FileReader(); r.readAsDataURL(i[0]);
+            r.onload = (e) => {
+                const img = new Image(); img.src = e.target.result;
+                img.onload = () => {
+                    const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d');
+                    canvas.width = 600; canvas.height = img.height * (600 / img.width);
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height); saveAd(canvas.toDataURL('image/jpeg', 0.6));
+                }
+            }
+        } else saveAd("");
+    }
+    render();
+</script>
+</body>
+</html>
